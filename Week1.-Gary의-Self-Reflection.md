@@ -1,4 +1,4 @@
-Algorithm
+[**Algorithm**]
 
 1) 11004 k번째 수 (Quick Select)
 
