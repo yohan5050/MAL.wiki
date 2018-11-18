@@ -80,4 +80,5 @@ b := get_GD(W, b);
 ![](https://cdn-images-1.medium.com/max/800/1*f9a162GhpMbiTVTAua_lLQ.png)
 ![](https://cdn-images-1.medium.com/max/1600/0*X09H19Ylqmw_Yjw9.png)
 
+ * 출처 : https://hackernoon.com/gradient-descent-aynk-7cbe95a778da 
 
