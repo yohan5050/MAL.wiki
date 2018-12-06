@@ -9,14 +9,10 @@ Coursera Week 2. Machine Learning by Andrew Ng
 집 값을 결정하기 위한 feature가 여러 개인 경우의 Linear Regression을 알아보기 전에
 먼저 표기법에 대해서 알아보면,
 
-m = training example의 개수, 즉 위의 표에서 행(row)의 개수
-
-n  = feature의 개수, 위의 표에서는 4개(1 ~ 4)
-
-x (i)는 i번째 training example, 즉 i번째 행(row)의 feature 값들 전부를 뜻한다.
-
-x j (i)는 i번째 training example에서 j번째 feature값을 뜻한다.
-
+* m = training example의 개수, 즉 위의 표에서 행(row)의 개수
+* n  = feature의 개수, 위의 표에서는 4개(1 ~ 4)
+* x (i)는 i번째 training example, 즉 i번째 행(row)의 feature 값들 전부를 뜻한다.
+* x j (i)는 i번째 training example에서 j번째 feature값을 뜻한다.
 
 ### test
 
@@ -240,7 +236,7 @@ inv: inverse
 역행렬이 없다는 것이 증명된다고 한다.
 그러므로 feature를 보고 위와 같이 불필요한 feature가 있으면 그 중 하나를 지우면 된다.
 
-2. Too many features (e.g. m <= n)
+2. Too many features (e.g. m <= n)        
 너무 많은 feature를 가지고 학습 알고리즘을 사용하는 경우 - 예를 들면, feature의 개수 n이 training example 의 개수 m과 같거나 클 때가 있다. 
 training example이 10개인데, feature의 개수는 100개라면 가끔은 잘 돌아갈 수 있지만 별로 좋지 않은 경우라고 볼 수 있다.
 10개의 training example로 100개 정도의 파라미터를 표현하기에는 data가 충분하지 않기 때문이다. 
