@@ -1,8 +1,8 @@
 Coursera Week 2. Machine Learning by Andrew Ng
 
-Linear Regression with multiple variables
+# Linear Regression with multiple variables
 
-# 1. Multiple Features
+## 1. Multiple Features
 
  ![](https://user-images.githubusercontent.com/26243651/49571816-a0df0a00-f97d-11e8-94f4-bde413254670.png)
 
@@ -36,7 +36,7 @@ x j (i)는 i번째 training example에서 j번째 feature값을 뜻한다.
 행렬 계산의 편의를 위해서 x0 = 1을 추가한다. x0를 추가하게 되면 ht(x)식을 transpose(t) * X의 행렬계산으로 표현 및 계산할 수 있다.
 
 ***
-# 2. Gradient Descent for Multiple Variables
+## 2. Gradient Descent for Multiple Variables
 * Feature가 여러 개 있을 때 gradient descent를 어떻게 적용할까?
  
 ![](https://user-images.githubusercontent.com/26243651/49572428-1d261d00-f97f-11e8-9341-b574d18514a8.png)
@@ -48,7 +48,7 @@ feature가 1개일 때 theta0, theta1을 simultaneously update해준 것처럼 f
 x0가 1이기 때문에 feature가 여러 개일 때의 gradient descent와 사실 feature가 1개일 때와 방식은 똑같다.
 
 ***
-# 3. Feature Scaling
+## 3. Feature Scaling
  
 ![image](https://user-images.githubusercontent.com/26243651/49572504-4f377f00-f97f-11e8-8db5-bcbc427a7916.png)
 
@@ -78,7 +78,7 @@ mean normalization
 결론: feature scaling을 적용하면 gradient descent는 적은 수의 반복으로도 최소값에 수렴하고 더 빨라진다.
  
 ***
-# 4. Learning Rate
+## 4. Learning Rate
 * gradient descent가 잘 동작하고 있는지 어떻게 확인(debugging)할 것인가?
 
 1. 먼저 gradient descent를 반복횟수 증가에  따라 변하는 J(theta)값에 대한 그래프를 그려본다. 
@@ -124,7 +124,7 @@ Gradient descent마다 최소값에 접근하지 못하고 J(theta)값이 커지
 3. 그렇게해서 가능한 가장 큰 값을 찾고 가장 큰 값에서 조금 작은 값을 선택하면 적절한 learning rate를 얻을 수 있다.
 
 ***
-# 5. Features and Polynomial Regression
+## 5. Features and Polynomial Regression
 집 값을 예측하기 위한 feature로 집의 가로길이(frontage)와 세로길이(depth)가 있다고 하자.
 
 ![](https://user-images.githubusercontent.com/26243651/49573529-89a21b80-f981-11e8-9496-3c69bbd70e96.png)
@@ -168,7 +168,7 @@ Gradient descent마다 최소값에 접근하지 못하고 J(theta)값이 커지
 size의 범위가 1000정도 이므로, 1000으로 x1(size)를 나눠서 feature scaling을 할 수 있는데, x2의 경우 Root(size)이므로 Root(1000)으로 나눠주면  두 featrue가 비슷한 범위를 가지게 된다.
 
 ***
-# 6. Normal Equation
+## 6. Normal Equation
 gradient descent는 최적의 theta값을 구하기 위해 여러번의 반복이 필요한 반면에, normal equation을 이용하면 한 번에 최적의 theta값을 구할 수 있다.
 
 ![image](https://user-images.githubusercontent.com/26243651/49574391-adfef780-f983-11e8-9a14-f4e512ec28d4.png)
@@ -221,7 +221,7 @@ feature의 개수가 대략 10,000개부터 normal equation이 느려지기 시�
 gradient descent가 적합하다.
 
 ***
-# 7. Normal Equation Noninvertibility
+## 7. Normal Equation Noninvertibility
 * normal equation을 사용하려고 하는데 역행렬이 존재하지 않는 경우에는 어떻게 할까?
  
 ![image](https://user-images.githubusercontent.com/26243651/49574959-e5ba6f00-f984-11e8-8d4d-039818ed758e.png)
