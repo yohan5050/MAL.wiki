@@ -249,5 +249,6 @@ training example이 10개인데, feature의 개수는 100개라면 가끔은 잘
 결론: 일단, feature중에 불필요한 것이 있는지 확인해서 불필요한 feature가 없을 때까지 지운다. 그리고 feature의 개수가 너무 많지 않은지 확인한다. feature가 너무 많다면 없어도 상관없는 feature를 지우거나 regularization을 사용할지 고민한다.  (참고로, feature가 너무 많은 경우 왜 문제가 되는지와 regularization에 대해서는 강의 후반부에 배울 것이다.)
 또한 사실 역행렬이 없는 경우가 거의 발생하지 않고, 만약 octave를 사용한다면 pinv를, 다른 선형대수학 라이브러리를 사용한다면 pseudo-inverse라 불리는 것을 사용하면 되기때문에 구현상 큰 문제가 될리는 없다.
 
+***
 ## Octave Tutorial
 (추후 시간되면 정리)
