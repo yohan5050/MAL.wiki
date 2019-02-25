@@ -1,6 +1,5 @@
-1. Logistic classification (Linear regression 과 비교) 
-
 ## Logistic classification 이란?
+_Logistic Regression (= Logistic Classification, Binary Classification)_
 - **linear regression** : H(x) = Wx + b 를 찾는 과정. 
 - **logistic classification** : 입력에 대해서 0과 1인지 구별하는 과정
 - 쉽게 말하면 linear regression 은 어떤 값을 찾기 위한 것이고, logistic classification 은 X 가 1인지 0인지 구별하기 위함. Logistic classification 은 binary classification 이라고 생각해도 된다. 
