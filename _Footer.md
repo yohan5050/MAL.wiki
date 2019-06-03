@@ -1,1 +1,1 @@
-written by Yohan and Gary
+written by Gary
