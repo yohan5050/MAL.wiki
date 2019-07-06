@@ -16,9 +16,10 @@ Machine Learning 의 핵심 개념에 대해서 정리하는 페이지입니다.
 - Mean Square Error (MSE)
 - Absolute Sum Error (ASE)
 - Square Sum Error (SSE)
+7. Normalization
 
 SSE 는 ASE 보다 느리고, overfitting 의 가능성이 높지만, quadratic form 이기 때문에 무조건 최소값을 갖는다.
 그렇기 때문에 최소값을 찾는 문제에서 종종 쓰인다.
 
-7. Convolution Neural Network (CNN)
-8. Recurrent Neural Network (RNN)
+8. Convolution Neural Network (CNN)
+9. Recurrent Neural Network (RNN)
