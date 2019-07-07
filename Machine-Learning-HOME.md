@@ -26,4 +26,6 @@ SSE 는 ASE 보다 느리고, overfitting 의 가능성이 높지만, quadratic 
 
 
 ### 너무나 잘 정리해놓은 블로그
-(1) 전체적인 흐름을 이해하기 쉽게 볼 수 있다 (https://www.slideshare.net/yongho/ss-79607172)
+(1) 전체적인 흐름을 이해하기 쉽게 볼 수 있다 (https://www.slideshare.net/yongho/ss-79607172)<br/>
+(2) 최적화에 대해서 이해하기 쉽게 정리해놓음 (https://darkpgmr.tistory.com/149)
+(3) 
