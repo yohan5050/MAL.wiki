@@ -224,7 +224,7 @@ class DQN:
 ```
 
 # Cartpole Q Net Tutorial
-## 
+## main.py
 
 ```python
 '''
