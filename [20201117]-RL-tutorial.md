@@ -1,5 +1,5 @@
 # Cartpole Tutorial
-main.py
+## main.py
 ```python
 import numpy as np
 from collections import deque
@@ -186,4 +186,39 @@ def main():
 if __name__ == '__main__':
     main()
 
+```
+
+## dqn.py
+```python
+import numpy as np
+from keras.models import Sequential
+from keras.layers import Dense
+from keras.optimizers import Adam
+
+
+class DQN:
+    def __init__(self, input_size:int, output_size:int, name:str="main") ->None:
+        self.input_size = input_size
+        self.output_size = output_size
+        self.net_name = name
+        self._build_network()
+
+    def _build_network(self, h_size=10, learning_rate=0.001)-> None:
+        self.model = Sequential()
+        self.model.add(Dense(h_size, input_dim=self.input_size, activation='relu'))
+        self.model.add(Dense(h_size, activation='relu'))
+        self.model.add(Dense(self.output_size, activation='linear'))
+
+        self.model.compile(loss='mse', optimizer=Adam(learning_rate))
+
+        self.model.summary()
+
+    def predict(self, state:np.ndarray):
+        state = np.reshape(state, [-1, self.input_size])
+        return self.model.predict(state)
+
+    # x_stack : x_batch,y_stack : y_batch
+    def update(self, x_stack:np.ndarray, y_stack:np.ndarray)->list:
+        # default batch size = 32
+        self.model.fit(x_stack, y_stack, epochs=1, verbose=0)
 ```
