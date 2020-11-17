@@ -1,4 +1,4 @@
-# Cartpole Tutorial
+# Cartpole RL Tutorial
 ## main.py
 ```python
 import numpy as np
@@ -222,3 +222,148 @@ class DQN:
         # default batch size = 32
         self.model.fit(x_stack, y_stack, epochs=1, verbose=0)
 ```
+
+# Cartpole Q Net Tutorial
+## 
+
+```python
+'''
+- GAME: Fronzen Lake. Find a shortest path to reach a goal, 'E', starting from 'S'.
+        Watch out the hole, 'X'
+- Framework: Tensorflow
+- Algorithm: Reinforcement Learning/ Q Learning / Neural Network
+- SOURCE CODE: https://github.com/hunkim/DeepRL-Agents
+GAME EXAMPLE
+s o o o
+o o x o
+o o o o
+o x o e
+s: start
+e: end
+o: safe
+x: hole
+'''
+import gym
+import numpy as np
+import tensorflow as tf
+import matplotlib.pyplot as plt
+
+# ML init
+
+# Hyper parameters
+LEARNING_RATE = 0.1
+DISCOUNT = .99
+NUM_OF_EPISODES = 5000
+
+# FrozenLake-v0 is determinitic fronzen lake game, meaning no wind
+ENV = gym.make('FrozenLake-v0')
+# input: 4x4 size map
+INPUT_SIZE = ENV.observation_space.n
+# output: direction to move (N,S,E,W)
+OUTPUT_SIZE = ENV.action_space.n
+
+print('input size is {}'.format(INPUT_SIZE))
+print('output size is {}'.format(OUTPUT_SIZE))
+
+# spread network by converting integer to vector for better learning
+# for example, (0,0) is represented as [1, 0, 0, ... ,0]
+X = tf.placeholder(shape=[1, INPUT_SIZE], dtype=tf.float32)
+W = tf.Variable(tf.random_uniform(
+    [INPUT_SIZE, OUTPUT_SIZE], 0, 0.01))  # 0.01 is weight
+
+# H(x)
+Qpred = tf.matmul(X, W)
+Y = tf.placeholder(shape=[1, OUTPUT_SIZE], dtype=tf.float32)  # Y label
+
+loss = tf.reduce_sum(tf.square(Y - Qpred))
+train = tf.train.GradientDescentOptimizer(
+    learning_rate=LEARNING_RATE).minimize(loss)
+
+# a list of rewards and steps per episode
+r_total_list = []
+
+
+def one_hot(x):
+    '''
+    converts integer state into vector value [0, 1, 0, 0 ...]
+    vectorized x is a feed X of NN
+    :param x: int position of the frozen lake
+    :return:
+    '''
+    return np.identity(16)[x:x + 1]
+
+ef get_epsilon(n):
+    '''
+    :param n: episode id
+    :return: None
+    '''
+    return 1. / ((n / 50) + 10)
+
+def train_nn():
+
+    '''
+    train Q network
+    :return:
+    '''
+    with tf.Session() as sess:
+        init = tf.global_variables_initializer()
+        sess.run(init)
+
+        for episode_id in range(NUM_OF_EPISODES):
+            # reset set env to initial state 0
+            state = ENV.reset()
+            e = get_epsilon(episode_id)
+
+            r_total = 0
+            done = False
+
+            # play game until done
+            while not done:
+                # STEP1: predict Q values in state s
+                # returns [[x, x, x, x]], meaning expected possibilities for rewards from actions
+                Qs = sess.run(Qpred, feed_dict={X: one_hot(state)})
+
+                # STEP2: get argmax action a, from Q values in state s
+                # e-greedy
+                if np.random.rand(1) < e:
+                    action = ENV.action_space.sample()
+                else:
+                    action = np.argmax(Qs)
+
+                # STEP3: do action a and get next state s+1 and reward r for action in state s
+                next_state, reward, done, _ = ENV.step(action)
+                if done:
+                    # Update Q, and no Qs+1, since it's a terminal state
+                    Qs[0, action] = reward
+                else:
+                    # STEP4: predict next Q value in state s+1
+                    Qs1 = sess.run(Qpred, feed_dict={X: one_hot(next_state)})
+                    # STEP5: Update Q value in state s with chosen action and discounted next max Q value
+                    Qs[0, action] = reward + DISCOUNT * np.max(Qs1)
+
+                # STEP6: train NN
+                sess.run(train, feed_dict={X: one_hot(state), Y: Qs})
+
+                r_total += reward
+                state = next_state
+
+            r_total_list.append(r_total)
+
+def show_result():
+    print("Percent of successful episodes: " +
+          str(sum(r_total_list) / NUM_OF_EPISODES) + "%")
+    plt.bar(range(len(r_total_list)), r_total_list, color="blue")
+    plt.show()
+
+
+
+def main():
+    train_nn()
+    show_result()
+
+if __name__ == "__main__":
+    main()
+
+```
+
+# 
